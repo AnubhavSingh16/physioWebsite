@@ -1,0 +1,44 @@
+/* Wrapper for Swiper to control the positioning of buttons */
+.swiper-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Custom navigation button styles */
+.custom-prev,
+.custom-next {
+  color: #007bff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Positioning buttons outside the Swiper box */
+.custom-prev {
+  left: -30px; /* Adjusted for smaller screens */
+}
+
+.custom-next {
+  right: -30px; /* Adjusted for smaller screens */
+}
+
+/* Swiper slide basic styling */
+.service-slide {
+  background-color: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.service-slide:hover {
+  transform: translateY(-10px);
+}
