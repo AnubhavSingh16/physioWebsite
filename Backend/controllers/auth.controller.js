@@ -21,12 +21,13 @@ try {
   const token = jwt.sign(
     { id: admin._id, email: admin.email },
     process.env.JWT_SECRET,
-    { expiresIn: '24h' } 
+   
   );
-  
+
   res.status(200).json({
   message: 'Successfully logged in',
-  token: token
+  token: token,
+
 });
 
 } catch (error) {

@@ -50,7 +50,8 @@ function Aboutus() {
       <div className="flex flex-col-reverse md:flex-row items-center justify-center w-full gap-10">
         {/* Text Section */}
         <div className="font-light md:mr-8 mb-8 md:mb-0 text-center md:text-left pr-10">
-          <h1 className="text-3xl lg:text-4xl md:text-3xl font-semibold mb-4 text-center text-gray-800">
+
+          <h1 className="text-3xl lg:text-4xl md:text-3xl font-semibold mb-6 text-center text-gray-800 ">
             {displayedText}
             <span>
               <FontAwesomeIcon

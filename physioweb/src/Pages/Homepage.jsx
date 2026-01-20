@@ -8,12 +8,17 @@ import Testimonial from '../components/Testimonials/Testimonials'
 import Appoinment from '../components/Appointment/Appoinment'
 import Footer from '../components/Footer/Footer'
 import Aboutus from '../components/Aboutus/Aboutus'
+import { useEffect } from "react";
 
 function Homepage() {
+
+  useEffect(() => {
+    window.scrollTo(0, 0); 
+  }, []);
+
   return (
     <>
       <Header/>
-    
       <Aboutus/>
       <Offer/>
       <Services/>

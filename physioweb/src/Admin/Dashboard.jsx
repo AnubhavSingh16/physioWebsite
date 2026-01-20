@@ -1,16 +1,20 @@
 import myContext from "../Context/myContext";
 import React, { useContext, useState, useEffect } from "react";
-import axios from 'axios';
+import axios from "axios";
 
 const Dashboard = () => {
   const { patients, setPatients } = useContext(myContext);
-  const [searchTerm, setSearchTerm] = useState(""); 
-  const [phoneTerm, setPhoneTerm] = useState(""); 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [phoneTerm, setPhoneTerm] = useState("");
   const [filteredPatients, setFilteredPatients] = useState(patients);
 
   const totalPatients = filteredPatients.length;
-  const resolvedCount = filteredPatients.filter(patient => patient.status === "Resolved").length;
-  const notResolvedCount = filteredPatients.filter(patient => patient.status !== "Resolved").length;
+  const resolvedCount = filteredPatients.filter(
+    (patient) => patient.status === "Resolved"
+  ).length;
+  const notResolvedCount = filteredPatients.filter(
+    (patient) => patient.status !== "Resolved"
+  ).length;
 
   const getStatusIcon = (status) => {
     return status === "Resolved" ? "✔" : "✘";
@@ -20,69 +24,71 @@ const Dashboard = () => {
     return status === "Resolved" ? "bg-green-500" : "bg-red-500";
   };
 
-
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const response = await axios.get('/api/patient/get-patients'); 
+        const response = await axios.get("/api/patient/get-patients");
         setPatients(response.data);
-        setFilteredPatients(response.data); 
+        setFilteredPatients(response.data);
       } catch (error) {
-        console.error('Error fetching patients:', error);
+        console.error("Error fetching patients:", error);
       }
     };
 
     fetchPatients();
-  }, []); 
-
+  }, []);
 
   const handleDelete = async (id, index) => {
     try {
-      await axios.delete(`/api/patient/delete-patient/${id}`); 
+      await axios.delete(`/api/patient/delete-patient/${id}`);
       const updatedPatients = filteredPatients.filter((_, i) => i !== index);
       setFilteredPatients(updatedPatients);
       setPatients(updatedPatients);
     } catch (error) {
-      console.error('Error deleting patient:', error);
-      alert('Failed to delete patient.');
+      console.error("Error deleting patient:", error);
+      alert("Failed to delete patient.");
     }
   };
 
-
   const handleToggleStatus = async (id, currentStatus) => {
-    const newStatus = currentStatus === "Resolved" ? "Not Resolved" : "Resolved";
+    const newStatus =
+      currentStatus === "Resolved" ? "Not Resolved" : "Resolved";
 
     try {
-      await axios.put(`/api/patient/update-patient/${id}`, { status: newStatus });
+      await axios.put(`/api/patient/update-patient/${id}`, {
+        status: newStatus,
+      });
 
-      const updatedPatients = filteredPatients.map(patient => 
+      const updatedPatients = filteredPatients.map((patient) =>
         patient._id === id ? { ...patient, status: newStatus } : patient
       );
       setFilteredPatients(updatedPatients);
       setPatients(updatedPatients);
     } catch (error) {
-      console.error('Error updating patient status:', error);
-      alert('Failed to update patient status.');
+      console.error("Error updating patient status:", error);
+      alert("Failed to update patient status.");
     }
   };
 
   const handleSearch = async () => {
-   
     if (!searchTerm && !phoneTerm) {
       setFilteredPatients(patients);
-      return; 
+      return;
     }
   
+    const trimmedName = searchTerm.trim();
+    const trimmedPhone = phoneTerm.trim();
+  
     try {
-      const response = await axios.post('/api/patient/search-patients', {
-        name: searchTerm,
-        phone: phoneTerm 
+      const response = await axios.post("/api/patient/search-patients", {
+        name: trimmedName,
+        phone: trimmedPhone,
       });
-      
-      console.log('Search Response:', response.data);
+  
+      console.log("Search Response:", response.data);
       setFilteredPatients(response.data);
     } catch (error) {
-      console.error('Error searching patients:', error);
+      console.error("Error searching patients:", error);
     }
   };
 
@@ -92,10 +98,24 @@ const Dashboard = () => {
         Admin Dashboard
       </h1>
 
+      {/* Enquiry */}
+
+      <div className=" grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 text-center">
+        <button className="bg-blue-700 p-4 rounded-full text-white">
+          Appointment
+        </button>
+        <button className="bg-blue-700 p-4 rounded-full text-white">
+          Enquriy
+        </button>
+        <button className="bg-blue-700 p-4 rounded-full text-white">
+          Contact us
+        </button>
+      </div>
+
       {/* Display total counts as cards */}
       <div className=" bg-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 text-center">
         <div className="border-2 border-black text-black p-4 rounded shadow">
-          <h2 className="text-lg font-semibold">Total Patients</h2>
+          <h2 className="text-lg font-semibold">Total Count</h2>
           <p className="text-2xl">{totalPatients}</p>
         </div>
         <div className="border-2 border-green-800 text-green-600 p-4 rounded shadow">

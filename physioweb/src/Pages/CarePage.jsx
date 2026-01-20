@@ -1,8 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer/Footer";
+import { useEffect } from "react";
 
 const CarePage = () => {
+
+  useEffect(() => {
+    window.scrollTo(0, 0); 
+  }, []);
+
   const careDetails = [
     {
       title: "Patient-Centered Assessment",
@@ -32,7 +38,7 @@ const CarePage = () => {
 
   return (
     <>
-      <div className="bg-gradient-to-tr from-purple-700 to-blue-300 pb-16 pt-2 px-4 md:px-10 lg:px-20 ">
+      <div className="bg-gradient-to-tr from-purple-400 to-blue-300 pb-16 pt-2 px-4 md:px-10 lg:px-20 ">
         <h1 className="text-5xl font-bold text-center text-white mb-8">
           Our Care
         </h1>
@@ -63,7 +69,7 @@ const CarePage = () => {
         </div>
 
         {/* Care Details Grid */}
-        <div className="bg-white py-10">
+        <div className="bg-gray-100 py-10 ">
           <div className="grid gap-8 gap-y-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 max-w-5xl mx-auto">
             {careDetails.map((care, index) => (
               <div

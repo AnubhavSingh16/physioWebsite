@@ -9,8 +9,23 @@ import {
   faStar,
 } from "@fortawesome/free-solid-svg-icons";
 import Footer from "../components/Footer/Footer";
+import { useEffect } from "react";
 
 function ContactusPage() {
+
+  useEffect(() => {
+    window.scrollTo(0, 0); // Scroll to top on mount
+  }, []);
+
+  const [userName, setUserName] = useState("");
+  const [userEmail, setUserEmail] = useState("");
+  const [userPhone, setUserPhone] = useState("");
+  const [userMessage, setUserMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  
+  
+
   return (
     <>
       <div className="min-h-screen bg-white">
@@ -100,22 +115,28 @@ function ContactusPage() {
             <p className="mb-6 text-lg">
             Send us your message, and we will respond as soon as possible. We’re here to assist you with any questions or concerns
             </p>
-            <form className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <input
                 type="text"
                 placeholder="YOUR NAME*"
                 className="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                setValue={userName}
+                onChange={(e) => setUserName(e.target.value)}
               />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="tel"
                   placeholder="PHONE NUMBER*"
                   className="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  setValue={userPhone}
+                  onChange={(e) => setUserPhone(e.target.value)}
                 />
                 <input
                   type="email"
                   placeholder="EMAIL*"
                   className="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  setValue={userEmail}
+                  onChange={(e) => setUserEmail(e.target.value)}
                 />
               </div>
 
@@ -123,6 +144,8 @@ function ContactusPage() {
                 type="text"
                 placeholder="MESSAGE"
                 className="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                setValue={userMessage}
+                onChange={(e) => setUserMessage(e.target.value)}
               />
               <button
                 type="submit"

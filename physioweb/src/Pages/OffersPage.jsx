@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer/Footer";
+import { useEffect } from "react";
 
 const offers = [
   {
@@ -42,6 +43,11 @@ const offers = [
 ];
 
 function OffersPage() {
+  
+  useEffect(() => {
+    window.scrollTo(0, 0); // Scroll to top on mount
+  }, []);
+
   return (
     <>
       <div className="bg-gray-50">

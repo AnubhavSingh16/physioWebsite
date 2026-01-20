@@ -73,14 +73,14 @@ function HeaderBar() {
 
         {/* Sidebar for mobile */}
         {isOpen && (
-          <div className="absolute top-0 right-0 w-full h-screen bg-black bg-opacity-80 z-40 flex flex-col items-center justify-center">
+          <div className="absolute top-0 right-0 w-1/2 h-screen bg-black bg-opacity-80 z-40 flex flex-col items-center pl-10 pt-20">
             <button
               onClick={toggleSidebar}
-              className="absolute top-5 right-5 text-white"
+              className="absolute text-xl top-5 right-5 text-white"
             >
               <FontAwesomeIcon icon={faTimes} size="lg" />
             </button>
-            <ul className="flex flex-col space-y-4 text-white text-xl">
+            <ul className="flex flex-col space-y-6 text-white text-xl ">
               <li className="hover:underline">
                 <Link to="/" onClick={toggleSidebar}>
                   Home

@@ -42,7 +42,7 @@ function Care() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 w-full md:w-3/4 relative">
           {/* Card 1 */}
           <div className="bg-white shadow-xl hover:shadow-purple-800 rounded-2xl p-6 text-center transition-transform duration-300 hover:scale-105 border-t-8 border-purple-700 relative">
-          <div className="absolute top-0 left-1/2 transform -translate-y-14 w-1 h-12 bg-gray-600"></div>
+         
             <FontAwesomeIcon
               icon={faClipboard}
               className="text-yellow-500 text-4xl mb-4"
@@ -58,7 +58,7 @@ function Care() {
 
           {/* Card 2 */}
           <div className="bg-white shadow-xl hover:shadow-purple-800 rounded-2xl p-6 text-center transition-transform duration-300 hover:scale-105 border-t-8 border-purple-700 relative">
-          <div className="absolute top-0 left-1/2 transform -translate-y-14 w-1 h-12 bg-gray-600"></div>
+          
             <FontAwesomeIcon
               icon={faStethoscope}
               className="text-teal-500 text-4xl mb-4"
@@ -74,7 +74,7 @@ function Care() {
 
           {/* Card 3 */}
           <div className="bg-white shadow-xl hover:shadow-purple-800 rounded-2xl p-6 text-center transition-transform duration-300 hover:scale-105 border-t-8 border-purple-700 relative">
-            <div className="absolute top-0 left-1/2 transform -translate-y-9 w-1 h-8 bg-gray-600"></div>
+           
             <FontAwesomeIcon
               icon={faChartLine}
               className="text-emerald-500 text-4xl mb-4"
@@ -90,7 +90,7 @@ function Care() {
 
           {/* Card 4 */}
           <div className="bg-white shadow-xl hover:shadow-purple-800  rounded-2xl p-6 text-center transition-transform duration-300 hover:scale-105 border-t-8 border-purple-700 relative">
-            <div className="absolute top-0 left-1/2 transform -translate-y-9 w-1 h-8 bg-gray-600"></div>
+            
             <FontAwesomeIcon
               icon={faTrophy}
               className="text-yellow-500 text-4xl mb-4"

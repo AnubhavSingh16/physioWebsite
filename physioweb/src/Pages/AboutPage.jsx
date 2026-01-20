@@ -1,8 +1,13 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUserMd } from "@fortawesome/free-solid-svg-icons";
+import { useEffect } from "react";
 
 function AboutPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const offers = [
     {
       title: "Sports Physiotherapy",
@@ -102,10 +107,11 @@ function AboutPage() {
           />
         </div>
 
-        <div className="bg-gradient-to-b from-gray-400 to-white p-10 container mx-auto px-20 mb-5">
-          <div className="text-black text-center font-semibold text-4xl lg:text-5xl md:text-4xl sm:text-4xl mb-10">
-            Services we provide
-         
+        <div className="mt-20 container mx-auto px-20 mb-10">
+          <div className="flex justify-center px-4">
+            <div className="bg-gradient-to-b from-purple-600 to-blue-400 p-10 text-white text-center font-semibold text-4xl lg:text-5xl md:text-4xl sm:text-4xl mb-10 rounded-2xl w-full max-w-4xl">
+              Services we provide
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-8 cursor-default">
@@ -120,9 +126,7 @@ function AboutPage() {
                     <h3 className="text-2xl font-bold text-blue-800 mb-2">
                       {offer.title}
                     </h3>
-                    <p className="text-gray-900 text-lg">
-                      {offer.description}
-                    </p>
+                    <p className="text-gray-900 text-lg">{offer.description}</p>
                     <p className="text-gray-900 mb-6 text-lg">
                       {offer.explanation}
                     </p>
@@ -148,6 +152,7 @@ function AboutPage() {
       </div>
     </>
   );
+  
 }
 
 export default AboutPage;
