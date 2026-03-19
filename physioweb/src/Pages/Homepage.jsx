@@ -19,7 +19,7 @@ function Homepage() {
   return (
     <>
       <Header/>
-      <Aboutus/>
+      {/* <Aboutus/> */}
       <Offer/>
       <Services/>
       <Care/>
