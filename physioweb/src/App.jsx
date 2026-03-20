@@ -12,6 +12,7 @@ import AboutPage from "./Pages/AboutPage";
 import ContactusPage from "./Pages/ContactusPage";
 import OffersPage from "./Pages/OffersPage";
 import CarePage from "./Pages/CarePage";
+import ServicesPage from "./Pages/ServicesPage";
 
 function App() {
   return (
@@ -24,6 +25,8 @@ function App() {
           <Route path="/contact-us" element={<ContactusPage />} />
           <Route path="/all-offers" element={<OffersPage />} />
           <Route path="/care" element={<CarePage />} />
+          <Route path="/all-services" element={<ServicesPage />} />
+
           <Route 
             path="/dashboard" 
             element={

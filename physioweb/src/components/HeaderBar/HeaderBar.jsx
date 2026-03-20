@@ -59,9 +59,15 @@ function HeaderBar() {
                 <span className="absolute left-0 -bottom-1 h-[2px] w-full bg-purple-600 opacity-0 group-hover:opacity-100 scale-x-0 group-hover:scale-x-100 transition-all duration-200 origin-left rounded-full"></span>
               </li>
               <li className="relative group cursor-pointer">
-                <span className="hover:text-purple-700 transition-colors">Services</span>
+                <Link to="/all-services" className="hover:text-purple-700 transition-colors">
+                  Services
+                </Link>
                 <span className="absolute left-0 -bottom-1 h-[2px] w-full bg-purple-600 opacity-0 group-hover:opacity-100 scale-x-0 group-hover:scale-x-100 transition-all duration-200 origin-left rounded-full"></span>
               </li>
+              {/* <li className="relative group cursor-pointer">
+                <span className="hover:text-purple-700 transition-colors">Services</span>
+                <span className="absolute left-0 -bottom-1 h-[2px] w-full bg-purple-600 opacity-0 group-hover:opacity-100 scale-x-0 group-hover:scale-x-100 transition-all duration-200 origin-left rounded-full"></span>
+              </li> */}
             </ul>
 
             {/* Right side: CTA Button */}
